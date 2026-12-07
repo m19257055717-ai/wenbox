@@ -820,3 +820,22 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  }
  .bottom-dock:after{left:10%!important;right:10%!important;height:11px!important}
 }
+
+
+/* WenBox V24 — reduce dock reflection to the same restrained scale as glass buttons */
+.bottom-dock{
+  box-shadow:
+    0 16px 42px rgba(32,48,86,.15),
+    0 2px 8px rgba(42,65,110,.055),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(116,151,213,.07)!important;
+}
+.bottom-dock:before{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.035) 5%,transparent 19%),
+    linear-gradient(112deg,rgba(255,255,255,.045) 0%,transparent 30%,rgba(255,255,255,.018) 53%,transparent 76%,rgba(179,207,255,.035) 100%)!important;
+}
+.bottom-dock:after{
+  display:none!important;
+  content:none!important;
+}
