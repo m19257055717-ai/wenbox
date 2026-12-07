@@ -1,5 +1,5 @@
-const CACHE="wenbox-shell-v32-1";
-const CORE=["./","./index.html","./style.css?v=app-horizontal-v32-20261207","./app.js?v=dock-sync-v20-intersection-20261207","./extra.js","./dock.js?v=app-horizontal-v32-20261207","./pwa.js?v=pwa-v25-20261207","./manifest.webmanifest","./icon.svg"];
+const CACHE="wenbox-shell-v33-1";
+const CORE=["./","./index.html","./style.css?v=app-horizontal-v33-20261207","./app.js?v=dock-sync-v20-intersection-20261207","./extra.js","./dock.js?v=app-horizontal-v33-20261207","./pwa.js?v=pwa-v25-20261207","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
