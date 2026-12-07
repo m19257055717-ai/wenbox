@@ -26,47 +26,51 @@ document.addEventListener("click",e=>{if(e.target.closest("#copyContact"))copy("
 
 
 
- // Bottom dock navigation: direct selection + scroll-position synchronization.
- (()=>{
-  const dock=document.getElementById("bottomDock");
-  if(!dock)return;
-  const links=[...dock.querySelectorAll("[data-target]")];
-  const sections=links.map(a=>document.getElementById(a.dataset.target)).filter(Boolean);
-  let clickedTarget=null,clickTimer=null;
-  const activate=id=>{
-   links.forEach(a=>{
-    const selected=a.dataset.target===id;
-    a.classList.toggle("active",selected);
-    a.setAttribute("aria-current",selected?"location":"false");
-   });
-  };
-  links.forEach(a=>a.addEventListener("click",e=>{
-   const target=document.getElementById(a.dataset.target);
-   if(!target)return;
-   e.preventDefault();
-   clickedTarget=a.dataset.target;
-   activate(clickedTarget);
-   clearTimeout(clickTimer);
-   target.scrollIntoView({behavior:"smooth",block:"start"});
-   history.replaceState(null,"","#"+clickedTarget);
-   clickTimer=setTimeout(()=>{clickedTarget=null;syncFromScroll()},1100);
-  }));
-  const syncFromScroll=()=>{
-   if(clickedTarget)return;
-   const marker=window.innerHeight*.32;
-   let current=sections[0];
-   for(const section of sections){
-    const r=section.getBoundingClientRect();
-    if(r.top<=marker)current=section;
-   }
-   if(current)activate(current.id);
-  };
-  let ticking=false;
-  window.addEventListener("scroll",()=>{
-   if(ticking)return;
-   ticking=true;
-   requestAnimationFrame(()=>{syncFromScroll();ticking=false});
-  },{passive:true});
-  window.addEventListener("resize",syncFromScroll,{passive:true});
-  syncFromScroll();
- })();
+ // Bottom dock navigation v19: synchronize against document scrolling (including nested scrollers).
+(()=>{
+ const dock=document.getElementById("bottomDock");
+ if(!dock)return;
+ const links=[...dock.querySelectorAll("[data-target]")];
+ const sections=links.map(a=>document.getElementById(a.dataset.target)).filter(Boolean);
+ if(!links.length||!sections.length)return;
+ let raf=0,lockedId=null,unlockTimer=0;
+ const activate=id=>{
+  links.forEach(a=>{
+   const on=a.dataset.target===id;
+   a.classList.toggle("active",on);
+   if(on)a.setAttribute("aria-current","location");
+   else a.removeAttribute("aria-current");
+  });
+ };
+ const sync=()=>{
+  raf=0;
+  if(lockedId)return;
+  const marker=Math.min(window.innerHeight*.38,260);
+  let current=sections[0];
+  for(const section of sections){
+   if(section.getBoundingClientRect().top<=marker)current=section;
+   else break;
+  }
+  if(current)activate(current.id);
+ };
+ const schedule=()=>{
+  if(!raf)raf=requestAnimationFrame(sync);
+ };
+ links.forEach(a=>a.addEventListener("click",e=>{
+  const target=document.getElementById(a.dataset.target);
+  if(!target)return;
+  e.preventDefault();
+  lockedId=a.dataset.target;
+  activate(lockedId);
+  clearTimeout(unlockTimer);
+  target.scrollIntoView({behavior:"smooth",block:"start"});
+  history.replaceState(null,"","#"+lockedId);
+  unlockTimer=setTimeout(()=>{lockedId=null;schedule()},1800);
+ }));
+ // Capture scroll events from both the document and any nested scrolling element.
+ document.addEventListener("scroll",schedule,{capture:true,passive:true});
+ window.addEventListener("resize",schedule,{passive:true});
+ window.addEventListener("orientationchange",schedule,{passive:true});
+ window.addEventListener("pageshow",schedule);
+ schedule();
+})();
