@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "WenBox 工具箱",
+  "short_name": "WenBox",
+  "description": "免费、轻量、隐私优先的日常工具箱",
+  "lang": "zh-CN",
+  "start_url": "./?source=android-app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#dce8ff",
+  "theme_color": "#dce8ff",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
