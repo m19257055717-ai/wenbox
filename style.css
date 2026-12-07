@@ -186,5 +186,5 @@ body:after{
  100%{transform:translate3d(-8vw,-12vh,0) scale(.94)}
 }
 @media(prefers-reduced-motion:reduce){
- body,body:before,body:after{animation:none!important}
+ body,body:before,/* Removed legacy rule that disabled the animated aurora orb. */
 }
