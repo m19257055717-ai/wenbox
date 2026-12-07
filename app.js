@@ -26,51 +26,51 @@ document.addEventListener("click",e=>{if(e.target.closest("#copyContact"))copy("
 
 
 
- // Bottom dock navigation v19: synchronize against document scrolling (including nested scrollers).
+// Bottom dock navigation v20: IntersectionObserver + captured scroll fallback.
 (()=>{
  const dock=document.getElementById("bottomDock");
  if(!dock)return;
  const links=[...dock.querySelectorAll("[data-target]")];
  const sections=links.map(a=>document.getElementById(a.dataset.target)).filter(Boolean);
  if(!links.length||!sections.length)return;
- let raf=0,lockedId=null,unlockTimer=0;
+ let raf=0,manualUntil=0;
  const activate=id=>{
   links.forEach(a=>{
-   const on=a.dataset.target===id;
-   a.classList.toggle("active",on);
-   if(on)a.setAttribute("aria-current","location");
+   const active=a.dataset.target===id;
+   a.classList.toggle("active",active);
+   if(active)a.setAttribute("aria-current","location");
    else a.removeAttribute("aria-current");
   });
  };
- const sync=()=>{
+ const detect=()=>{
   raf=0;
-  if(lockedId)return;
-  const marker=Math.min(window.innerHeight*.38,260);
+  if(Date.now()<manualUntil)return;
+  const marker=Math.min(window.innerHeight*.34,230);
   let current=sections[0];
   for(const section of sections){
    if(section.getBoundingClientRect().top<=marker)current=section;
-   else break;
   }
   if(current)activate(current.id);
  };
- const schedule=()=>{
-  if(!raf)raf=requestAnimationFrame(sync);
- };
+ const schedule=()=>{if(!raf)raf=requestAnimationFrame(detect)};
  links.forEach(a=>a.addEventListener("click",e=>{
   const target=document.getElementById(a.dataset.target);
   if(!target)return;
   e.preventDefault();
-  lockedId=a.dataset.target;
-  activate(lockedId);
-  clearTimeout(unlockTimer);
+  activate(target.id);
+  manualUntil=Date.now()+900;
   target.scrollIntoView({behavior:"smooth",block:"start"});
-  history.replaceState(null,"","#"+lockedId);
-  unlockTimer=setTimeout(()=>{lockedId=null;schedule()},1800);
+  history.replaceState(null,"","#"+target.id);
+  setTimeout(schedule,950);
  }));
- // Capture scroll events from both the document and any nested scrolling element.
  document.addEventListener("scroll",schedule,{capture:true,passive:true});
+ window.addEventListener("scroll",schedule,{passive:true});
  window.addEventListener("resize",schedule,{passive:true});
- window.addEventListener("orientationchange",schedule,{passive:true});
  window.addEventListener("pageshow",schedule);
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(schedule,{root:null,rootMargin:"-12% 0px -68% 0px",threshold:[0,.01,.25,.5,1]});
+  sections.forEach(section=>observer.observe(section));
+ }
  schedule();
+ setTimeout(schedule,300);
 })();
