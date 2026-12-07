@@ -28,13 +28,21 @@
    }else page.scrollTo({top:0,behavior:"smooth"});
   }else{
    const target=anchor?page.querySelector("#"+CSS.escape(anchor)):page;
-   (target||page).scrollIntoView({behavior:"smooth",block:"start"});
+   const webTarget=target||page.querySelector("section[id]")||page.querySelector(".hero")||page;
+   webTarget.scrollIntoView({behavior:"smooth",block:"start"});
    if(anchor)history.replaceState(null,"","#"+anchor);
    else if(id!=="home")history.replaceState(null,"","#"+(page.querySelector("section[id]")?.id||id));
    else history.replaceState(null,"",location.pathname+location.search);
   }
  };
  links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.pageTarget)}));
+ document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains("dock-item"))return;
+  const id=a.getAttribute("href").slice(1);if(!id){if(appMode){e.preventDefault();go("home")}return;}
+  const target=document.getElementById(id),page=target?.closest(".app-page");
+  if(appMode&&page){e.preventDefault();go(page.dataset.page,id);}
+ });
+
  const sync=()=>{
   raf=0;
   if(appMode){
