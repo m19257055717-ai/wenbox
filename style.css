@@ -158,3 +158,57 @@ body:after{
  .categories a,.tool{background:rgba(255,255,255,.28)!important}
 }
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
+
+
+/* Crystal Glass v3 — higher transparency, protected text contrast */
+:root{--glass-ink:#24314b;--glass-muted:#66738e}
+body{color:var(--glass-ink)}
+.bar{
+ background:rgba(255,255,255,.18)!important;
+ border:1px solid rgba(255,255,255,.76)!important;
+ backdrop-filter:blur(52px) saturate(2.05)!important;
+ -webkit-backdrop-filter:blur(52px) saturate(2.05)!important;
+ box-shadow:0 18px 54px rgba(55,77,128,.10),inset 0 1px 0 rgba(255,255,255,.94)!important
+}
+.categories a,.tool{
+ background:rgba(255,255,255,.15)!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ backdrop-filter:blur(42px) saturate(1.95)!important;
+ -webkit-backdrop-filter:blur(42px) saturate(1.95)!important;
+ box-shadow:0 16px 44px rgba(55,77,128,.085),inset 0 1px 0 rgba(255,255,255,.92)!important;
+ color:#24314b!important
+}
+.categories a strong,.tool strong,.categories a b,.tool b{color:#263653}
+.categories a small,.tool small,.hint,.section p{color:#586783}
+.search,.privacy,.free,.eyebrow,.quick button{
+ background:rgba(255,255,255,.20)!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ backdrop-filter:blur(40px) saturate(1.9)!important;
+ -webkit-backdrop-filter:blur(40px) saturate(1.9)!important
+}
+.modal{
+ background:rgba(248,251,255,.52)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ backdrop-filter:blur(56px) saturate(1.95)!important;
+ -webkit-backdrop-filter:blur(56px) saturate(1.95)!important;
+ color:#24314b
+}
+.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{
+ background:rgba(255,255,255,.62)!important;
+ color:#24314b!important;
+ border:1px solid rgba(255,255,255,.94)!important;
+ backdrop-filter:blur(22px)!important;
+ -webkit-backdrop-filter:blur(22px)!important
+}
+.field input::placeholder,.field textarea::placeholder{color:#77839b!important;opacity:1}
+.output{background:rgba(242,246,255,.70)!important;color:#263653!important;border:1px solid rgba(255,255,255,.92)!important}
+.primary,.search button{color:#fff!important}
+.bar a,.bar button{color:#273754}
+@media(max-width:700px){
+ .bar{background:rgba(255,255,255,.25)!important}
+ .categories a,.tool{background:rgba(255,255,255,.21)!important}
+ .modal{background:rgba(248,251,255,.66)!important}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ .bar,.categories a,.tool,.modal,.search,.privacy{background:rgba(255,255,255,.94)!important}
+}
