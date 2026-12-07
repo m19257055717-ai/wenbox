@@ -706,3 +706,36 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  .dock-indicator{top:5px;bottom:5px;border-radius:16px}
  .dock-item small{font-size:8.5px!important;letter-spacing:-.35px!important}
 }
+
+
+/* WenBox V21 — integrated glass highlight, matching the site's glass cards */
+.dock-indicator{display:none!important}
+.bottom-dock{
+ background:rgba(235,242,255,.20)!important;
+ border:1px solid rgba(255,255,255,.66)!important;
+ -webkit-backdrop-filter:blur(32px) saturate(180%)!important;
+ backdrop-filter:blur(32px) saturate(180%)!important;
+ box-shadow:0 14px 38px rgba(45,63,110,.14),inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
+.dock-item{
+ border:1px solid transparent!important;
+ border-radius:16px!important;
+ background:transparent!important;
+ color:rgba(54,70,104,.86)!important;
+ box-shadow:none!important;
+ transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease!important;
+}
+.dock-item.active{
+ color:#2457b8!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.28))!important;
+ border-color:rgba(255,255,255,.78)!important;
+ box-shadow:0 4px 13px rgba(57,81,139,.10),inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(139,166,220,.10)!important;
+}
+.dock-item.active:before,.dock-item.active:after{content:none!important;display:none!important}
+.dock-item .dock-icon{transition:transform .22s ease,color .22s ease!important}
+.dock-item.active .dock-icon{transform:translateY(-1px)!important}
+@media(max-width:700px){
+ .bottom-dock{padding:7px 6px!important;gap:2px!important}
+ .dock-item{min-height:56px!important;border-radius:14px!important}
+ .dock-item.active{background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.32))!important}
+}
