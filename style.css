@@ -402,3 +402,77 @@ button{transition:background-color .12s ease!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* WenBox v15 — restore the full liquid-glass look, optimize without removing it */
+html{scroll-behavior:smooth!important}
+body{
+  animation:wenbox-aurora-sweep 18s ease-in-out infinite alternate!important;
+  background-size:300% 300%!important;
+  background-attachment:fixed!important;
+}
+body:before,body:after{
+  animation-duration:18s!important;
+  filter:blur(34px) saturate(170%)!important;
+  -webkit-filter:blur(34px) saturate(170%)!important;
+  will-change:transform;
+  contain:paint;
+  opacity:.82!important;
+  transform:translateZ(0);
+}
+body:before{
+  width:145vw!important;height:92vh!important;
+  background:
+   radial-gradient(ellipse 58% 30% at 25% 42%,rgba(33,132,255,.82),transparent 72%),
+   radial-gradient(ellipse 48% 24% at 52% 52%,rgba(70,231,235,.62),transparent 74%),
+   radial-gradient(ellipse 42% 28% at 75% 48%,rgba(139,92,246,.70),transparent 74%)!important;
+  animation:wenbox-aurora-curtain-a 18s ease-in-out infinite alternate!important;
+}
+body:after{
+  width:145vw!important;height:92vh!important;
+  background:
+   radial-gradient(ellipse 56% 28% at 72% 45%,rgba(151,88,255,.78),transparent 72%),
+   radial-gradient(ellipse 52% 22% at 42% 54%,rgba(28,203,220,.62),transparent 74%),
+   radial-gradient(ellipse 44% 25% at 22% 46%,rgba(62,119,255,.66),transparent 74%)!important;
+  animation:wenbox-aurora-curtain-b 21s ease-in-out infinite alternate!important;
+}
+.bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,.hero-email,
+.modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select,
+.output,.drop,.secondary,.modal header button,.header-contact{
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+  box-shadow:0 10px 28px rgba(43,60,105,.075)!important;
+}
+.categories a,.tool{
+  transition:transform .22s ease,background-color .22s ease,box-shadow .22s ease!important;
+}
+.categories a:hover,.tool:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 14px 32px rgba(31,48,91,.11)!important;
+}
+button{transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease!important}
+.ripple{display:block!important;animation:ripple-pop .55s ease-out forwards!important}
+.veil.show .modal{animation:modal-in .22s ease-out both!important}
+@media(max-width:700px){
+  body{background-size:260% 260%!important}
+  body:before,body:after{
+    width:175vw!important;height:88vh!important;
+    filter:blur(27px) saturate(165%)!important;
+    -webkit-filter:blur(27px) saturate(165%)!important;
+  }
+  .bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,.hero-email,
+  .modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select,
+  .output,.drop,.secondary,.header-contact{
+    backdrop-filter:blur(12px) saturate(132%)!important;
+    -webkit-backdrop-filter:blur(12px) saturate(132%)!important;
+    box-shadow:0 7px 20px rgba(43,60,105,.06)!important;
+  }
+  .bar{background:rgba(255,255,255,.25)!important}
+  .categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,.hero-email,.header-contact{
+    background:rgba(255,255,255,.24)!important;
+  }
+  .modal{background:rgba(248,250,255,.78)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body,body:before,body:after,*,*::before,*::after{animation:none!important;transition:none!important}
+}
