@@ -1005,3 +1005,20 @@ header.bar > #installApp.install-app{
   header.bar .header-contact{flex:0 0 38px!important;width:38px!important;justify-content:center!important;padding:7px!important}
   header.bar .free{flex:0 0 auto!important;padding:7px 8px!important;font-size:9px!important}
 }
+
+
+/* WenBox V29 — match download-button highlight exactly to the site's primary buttons */
+header.bar > #installApp.install-app,
+header.bar > #installApp.install-app:hover,
+header.bar > #installApp.install-app:focus-visible{
+  border-color:rgba(255,255,255,.32)!important;
+  box-shadow:0 5px 14px rgba(57,81,140,.07)!important;
+  background:rgba(255,255,255,.16)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+header.bar > #installApp.install-app:active{
+  border-color:rgba(255,255,255,.32)!important;
+  box-shadow:0 5px 14px rgba(57,81,140,.07)!important;
+  background:rgba(255,255,255,.16)!important;
+}
