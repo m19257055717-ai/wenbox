@@ -23,3 +23,32 @@ document.addEventListener("click",e=>{
 });
 
 document.addEventListener("click",e=>{if(e.target.closest("#copyContact"))copy("novalight01@outlook.com")});
+
+
+// Bottom glass dock: smooth section navigation and live active-tab tracking.
+(()=>{
+ const dock=document.getElementById("bottomDock");
+ if(!dock)return;
+ const links=[...dock.querySelectorAll("[data-target]")];
+ const sections=links.map(a=>document.getElementById(a.dataset.target)).filter(Boolean);
+ const activate=id=>{
+  links.forEach(a=>a.classList.toggle("active",a.dataset.target===id));
+  const current=links.find(a=>a.dataset.target===id);
+  if(current&&dock.scrollWidth>dock.clientWidth)current.scrollIntoView({behavior:"smooth",block:"nearest",inline:"nearest"});
+ };
+ links.forEach(a=>a.addEventListener("click",e=>{
+  const target=document.getElementById(a.dataset.target);
+  if(!target)return;
+  e.preventDefault();
+  target.scrollIntoView({behavior:"smooth",block:"start"});
+  history.replaceState(null,"","#"+a.dataset.target);
+  activate(a.dataset.target);
+ }));
+ if("IntersectionObserver"in window){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(visible)activate(visible.target.id);
+  },{rootMargin:"-18% 0px -62% 0px",threshold:[0,.1,.25,.5]});
+  sections.forEach(s=>observer.observe(s));
+ }
+})();
