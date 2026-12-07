@@ -739,3 +739,29 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  .dock-item{min-height:56px!important;border-radius:14px!important}
  .dock-item.active{background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.32))!important}
 }
+
+
+/* WenBox V22 — no active capsule: light-only navigation feedback */
+.bottom-dock .dock-item,
+.bottom-dock .dock-item.active{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.bottom-dock .dock-item.active{color:#245fd0!important;transform:none!important;text-shadow:0 0 10px rgba(94,145,255,.22)!important}
+.bottom-dock .dock-item.active:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:-1!important;
+ top:3px!important;left:50%!important;width:38px!important;height:34px!important;
+ transform:translateX(-50%)!important;border-radius:50%!important;
+ background:radial-gradient(ellipse,rgba(112,158,255,.28) 0%,rgba(112,158,255,.12) 45%,transparent 76%)!important;
+ filter:blur(5px)!important;pointer-events:none!important;
+}
+.bottom-dock .dock-item.active:after{
+ content:""!important;display:block!important;position:absolute!important;left:50%!important;bottom:4px!important;
+ width:17px!important;height:2px!important;border:0!important;border-radius:99px!important;
+ transform:translateX(-50%)!important;
+ background:linear-gradient(90deg,rgba(107,157,255,.45),#3978e8,rgba(107,157,255,.45))!important;
+ box-shadow:0 0 8px rgba(70,126,235,.42)!important;
+}
+.bottom-dock .dock-item.active .dock-icon{color:#2866d5!important;transform:translateY(-2px)!important;filter:drop-shadow(0 0 5px rgba(83,139,245,.30))!important}
+.bottom-dock .dock-item.active small{color:#245fd0!important;font-weight:750!important}
+@media(max-width:700px){
+ .bottom-dock .dock-item.active:before{width:34px!important;height:30px!important;top:4px!important}
+ .bottom-dock .dock-item.active:after{bottom:3px!important;width:15px!important}
+}
