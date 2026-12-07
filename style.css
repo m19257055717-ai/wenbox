@@ -289,3 +289,53 @@ body:after{
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.82)!important
  }
 }
+
+
+/* WenBox v13 — mobile-first rendering performance pass */
+body{
+ animation:none!important;
+ background-size:100% 100%!important;
+}
+body:before,body:after{
+ filter:none!important;
+ will-change:transform;
+ contain:strict;
+}
+body:before{
+ width:110vw!important;height:78vh!important;
+ opacity:.72!important;
+}
+body:after{
+ width:118vw!important;height:78vh!important;
+ opacity:.68!important;
+}
+.bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,.hero-email,
+.modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select,
+.output,.drop,.secondary,.modal header button,.header-contact{
+ backdrop-filter:blur(13px) saturate(128%)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(128%)!important;
+}
+.categories a,.tool,.bar,.search,.hero-email,.header-contact,.privacy{
+ box-shadow:0 7px 20px rgba(43,60,105,.055)!important;
+}
+.categories a,.tool{
+ transition:transform .16s ease,background-color .16s ease!important;
+}
+.categories a:hover,.tool:hover{
+ box-shadow:0 9px 22px rgba(31,48,91,.075)!important;
+}
+@media(max-width:700px){
+ body:before,body:after{
+  width:140vw!important;height:72vh!important;
+  filter:none!important;
+ }
+ .bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,.hero-email,
+ .modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select,
+ .output,.drop,.secondary,.header-contact{
+  backdrop-filter:blur(9px) saturate(120%)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(120%)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body:before,body:after{animation:none!important}
+}
