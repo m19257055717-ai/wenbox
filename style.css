@@ -577,3 +577,40 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-transparency:reduce){
  .bottom-dock{background:rgba(255,255,255,.17)!important;backdrop-filter:blur(32px) saturate(190%)!important;-webkit-backdrop-filter:blur(32px) saturate(190%)!important}
 }
+
+
+/* WenBox v18 — refined, restrained active dock highlight */
+.bottom-dock{
+ background:rgba(245,248,255,.20)!important;
+ border:1px solid rgba(255,255,255,.48)!important;
+ box-shadow:0 12px 38px rgba(35,52,91,.15),inset 0 1px 0 rgba(255,255,255,.52)!important;
+}
+.bottom-dock:before{
+ background:linear-gradient(115deg,rgba(255,255,255,.12),rgba(255,255,255,.015) 55%,rgba(170,190,235,.045))!important;
+}
+.dock-item.active{
+ color:#2457b8!important;
+ background:rgba(255,255,255,.34)!important;
+ border-color:rgba(255,255,255,.52)!important;
+ box-shadow:0 3px 12px rgba(37,67,126,.10),inset 0 1px 0 rgba(255,255,255,.68)!important;
+ transform:translateY(-1px)!important;
+}
+.dock-item.active:before{
+ content:none!important;
+ display:none!important;
+}
+.dock-item.active .dock-icon{
+ filter:none!important;
+}
+.dock-item .dock-icon{
+ filter:none!important;
+ transition:transform .2s ease,color .2s ease;
+}
+.dock-item.active .dock-icon{transform:translateY(-1px)}
+@media(max-width:700px){
+ .bottom-dock{
+  background:rgba(245,248,255,.19)!important;
+  box-shadow:0 10px 30px rgba(35,52,91,.13),inset 0 1px 0 rgba(255,255,255,.48)!important;
+ }
+ .dock-item.active{background:rgba(255,255,255,.32)!important}
+}
