@@ -62,7 +62,7 @@
       const li = s.match(/^[-*+]\s+(.+)$/);
       if (h) { closeList(); closeQuote(); const n = h[1].length; html.push(`<h${n}>${inline(h[2])}</h${n}>`); }
       else if (li) { closeQuote(); if (!inList) { html.push("<ul>"); inList = true; } html.push(`<li>${inline(li[1])}</li>`); }
-      else if (s.startsWith("&gt; ") || s.startsWith("&gt;")) { closeList(); if (!inQuote) { html.push("<blockquote>"); inQuote = true; } html.push(`<p>${inline(s.replace(/^&gt;\s?/, ""))}</p>`); }
+      else if (s.startsWith(">")) { closeList(); if (!inQuote) { html.push("<blockquote>"); inQuote = true; } html.push(`<p>${inline(s.replace(/^>\s?/, ""))}</p>`); }
       else { closeList(); closeQuote(); html.push(`<p>${inline(s)}</p>`); }
     }
     closeList(); closeQuote();
