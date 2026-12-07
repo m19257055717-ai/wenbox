@@ -251,3 +251,21 @@ footer{border-color:rgba(255,255,255,.38)!important;color:#455675!important}
   background:rgba(255,255,255,.16)!important;
  }
 }
+
+
+/* Visible contact shortcut — always visible on desktop and mobile */
+.hero-email{
+ width:max-content;max-width:100%;margin:18px auto 0;padding:10px 16px;
+ display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;
+ color:#17243d!important;border:1px solid rgba(255,255,255,.72)!important;
+ border-radius:18px;background:rgba(255,255,255,.045)!important;
+ backdrop-filter:blur(30px) saturate(180%)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(180%)!important;
+ box-shadow:0 10px 30px rgba(29,48,88,.07),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+.hero-email-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.62);font-size:18px}
+.hero-email small{display:block;font-size:10px;letter-spacing:.04em;color:#455675!important;margin-bottom:2px}
+.hero-email strong{display:block;font-size:13px;overflow-wrap:anywhere;color:#17243d!important}
+.hero-email-arrow{margin-left:8px;color:#455675;font-size:17px}
+.hero-email:hover{background:rgba(255,255,255,.12)!important;transform:translateY(-2px)}
+@media(max-width:420px){.hero-email{padding:9px 12px;gap:9px}.hero-email strong{font-size:12px}}
