@@ -73,8 +73,14 @@ class MainActivity : Activity() {
             }
 
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
+                // Never bypass certificate validation. A failed subresource (for example /favicon.ico)
+                // must not replace an otherwise successfully loaded main document with an error page.
                 handler.cancel()
-                if (!showingError) showLoadError("安全连接失败", "HTTPS 证书验证未通过。为保护你的连接，应用没有绕过证书检查。\n\n${error}")
+                val failedPath = Uri.parse(error.url).path.orEmpty()
+                val isHomeDocument = failedPath.isEmpty() || failedPath == "/" || failedPath == "/index.html"
+                if (isHomeDocument && !showingError) {
+                    showLoadError("安全连接失败", "WenBox 主页面的 HTTPS 证书验证未通过。应用没有绕过证书检查。\n\n${error}")
+                }
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
