@@ -476,3 +476,45 @@ button{transition:transform .18s ease,background-color .18s ease,box-shadow .18s
 @media(prefers-reduced-motion:reduce){
   body,body:before,body:after,*,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+
+/* WenBox v16 — App Store-inspired floating bottom section navigation */
+html{scroll-padding-top:92px;scroll-padding-bottom:112px}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.bottom-dock{
+ position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));
+ transform:translateX(-50%);width:min(820px,calc(100% - 28px));
+ display:flex;align-items:center;justify-content:space-between;gap:4px;
+ padding:9px 10px;border-radius:28px;
+ background:rgba(255,255,255,.25);
+ border:1px solid rgba(255,255,255,.62);
+ backdrop-filter:blur(24px) saturate(175%);
+ -webkit-backdrop-filter:blur(24px) saturate(175%);
+ box-shadow:0 16px 48px rgba(39,57,105,.18),inset 0 1px 0 rgba(255,255,255,.72);
+ overflow-x:auto;overscroll-behavior-x:contain;
+ scrollbar-width:none;
+}
+.bottom-dock::-webkit-scrollbar{display:none}
+.dock-item{
+ position:relative;flex:1 0 68px;min-width:0;min-height:58px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ color:#53627e;text-decoration:none;border-radius:19px;
+ transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.dock-icon{font-size:21px;line-height:1.15;font-weight:650}
+.dock-item small{font-size:10px;line-height:1.2;font-weight:650;white-space:nowrap}
+.dock-item.active{
+ color:#315fca;background:rgba(255,255,255,.58);
+ box-shadow:0 5px 16px rgba(57,86,150,.13),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.dock-item:active{transform:scale(.92)}
+.section{scroll-margin-top:92px;scroll-margin-bottom:110px}
+@media(max-width:700px){
+ .bottom-dock{width:calc(100% - 20px);bottom:calc(9px + env(safe-area-inset-bottom));padding:7px 8px;gap:3px;border-radius:24px}
+ .dock-item{flex-basis:62px;min-height:55px;border-radius:17px}
+ .dock-icon{font-size:20px}
+ .dock-item small{font-size:9px}
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-transparency:reduce){.bottom-dock{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(245,248,255,.92)}}
