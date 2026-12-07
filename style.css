@@ -1048,3 +1048,27 @@ header.bar > #installApp.install-app:active{
 }
 header.bar > #installApp.install-app::before,
 header.bar > #installApp.install-app::after{content:none!important;display:none!important}
+
+
+/* WenBox V32 — soft diffused Liquid Glass highlight, matched to reference image */
+header.bar > button#installApp.install-app,
+header.bar > button#install-app.install-app:hover,
+header.bar > button#installApp.install-app:focus,
+header.bar > button#installApp.install-app:focus-visible,
+header.bar > button#installApp.install-app:active{
+  border:2px solid rgba(255,255,255,.36)!important;
+  background:rgba(255,255,255,.13)!important;
+  box-shadow:
+    inset 0 0 7px rgba(255,255,255,.28),
+    0 0 5px rgba(255,255,255,.16)!important;
+  outline:none!important;
+  filter:none!important;
+  -webkit-backdrop-filter:blur(2px)!important;
+  backdrop-filter:blur(2px)!important;
+  text-shadow:none!important;
+}
+header.bar > button#installApp.install-app::before,
+header.bar > button#installApp.install-app::after{
+  content:none!important;
+  display:none!important;
+}
