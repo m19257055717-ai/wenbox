@@ -1022,3 +1022,12 @@ header.bar > #installApp.install-app:active{
   box-shadow:0 5px 14px rgba(57,81,140,.07)!important;
   background:rgba(255,255,255,.16)!important;
 }
+
+
+/* WenBox V30 — tighten only the download button's OUTER halo */
+header.bar > #installApp.install-app,
+header.bar > #installApp.install-app:hover,
+header.bar > #installApp.install-app:focus-visible,
+header.bar > #installApp.install-app:active{
+  box-shadow:0 2px 6px rgba(57,81,140,.07)!important;
+}
