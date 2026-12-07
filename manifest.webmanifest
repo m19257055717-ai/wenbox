@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "WenBox 工具箱",
+  "name": "WenBox",
   "short_name": "WenBox",
   "description": "免费、轻量、隐私优先的日常工具箱",
   "lang": "zh-CN",
@@ -9,9 +9,9 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#dce8ff",
-  "theme_color": "#dce8ff",
+  "background_color": "#07152f",
+  "theme_color": "#07152f",
   "icons": [
-    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
   ]
 }
