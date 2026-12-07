@@ -106,3 +106,19 @@ footer{border-color:rgba(255,255,255,.72)}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
  .bar,.categories a,.tool,.modal,.search,.privacy{background:rgba(255,255,255,.92)}
 }
+
+/* Crystal Glass v2: make the glass visibly translucent on mobile and desktop */
+html{background:#edf3ff}
+body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 12% 5%,rgba(145,184,255,.52),transparent 38%),radial-gradient(ellipse at 90% 18%,rgba(210,177,255,.46),transparent 35%),linear-gradient(145deg,#f7faff 0%,#eaf1ff 52%,#f7f3ff 100%);background-attachment:fixed}
+body:before,body:after{z-index:-1;pointer-events:none}
+.bar{background:rgba(255,255,255,.27)!important;border:1px solid rgba(255,255,255,.78)!important;backdrop-filter:blur(48px) saturate(2)!important;-webkit-backdrop-filter:blur(48px) saturate(2)!important;box-shadow:0 16px 48px rgba(65,85,135,.12),inset 0 1px 0 rgba(255,255,255,.95)!important}
+.categories a,.tool{background:rgba(255,255,255,.23)!important;border:1px solid rgba(255,255,255,.76)!important;backdrop-filter:blur(36px) saturate(1.9)!important;-webkit-backdrop-filter:blur(36px) saturate(1.9)!important;box-shadow:0 16px 42px rgba(69,91,145,.09),inset 0 1px 0 rgba(255,255,255,.92)!important}
+.categories a:hover,.tool:hover{background:rgba(255,255,255,.42)!important;transform:translateY(-4px);box-shadow:0 22px 55px rgba(69,91,145,.15),inset 0 1px 0 #fff!important}
+.search,.privacy,.free,.eyebrow,.quick button{background:rgba(255,255,255,.26)!important;backdrop-filter:blur(34px) saturate(1.9)!important;-webkit-backdrop-filter:blur(34px) saturate(1.9)!important;border:1px solid rgba(255,255,255,.8)!important}
+.modal{background:rgba(248,251,255,.68)!important;backdrop-filter:blur(48px) saturate(1.9)!important;-webkit-backdrop-filter:blur(48px) saturate(1.9)!important}
+.veil{background:rgba(101,119,158,.18)!important;backdrop-filter:blur(22px) saturate(1.4)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4)!important}
+.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{background:rgba(255,255,255,.38)!important;border-color:rgba(255,255,255,.88)!important}
+.output{background:rgba(225,234,251,.42)!important;border:1px solid rgba(255,255,255,.8)!important}
+.glow{filter:blur(38px);opacity:.55}
+@media(max-width:700px){.bar{background:rgba(255,255,255,.34)!important}.categories a,.tool{background:rgba(255,255,255,.31)!important}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar,.categories a,.tool,.modal{background:rgba(255,255,255,.88)!important}}
