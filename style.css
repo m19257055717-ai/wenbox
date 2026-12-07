@@ -258,3 +258,44 @@ body{color:var(--glass-ink)!important}
 .primary,.search button{color:#fff!important}
 @media(max-width:700px){.bar{background:rgba(255,255,255,.19)!important}.categories a,.tool{background:rgba(255,255,255,.15)!important}.modal{background:rgba(248,251,255,.72)!important}}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar,.categories a,.tool,.modal,.search,.privacy,.free,.eyebrow,.quick button{background:rgba(255,255,255,.96)!important}}
+
+
+/* True Transparent Glass v5 — near-zero fill, readable typography */
+:root{--glass-text:#172640;--glass-secondary:#40516f}
+body{color:var(--glass-text)!important}
+.bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,
+.modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,
+.field select,.output{
+ background:rgba(255,255,255,.025)!important;
+ background-color:rgba(255,255,255,.025)!important;
+ border:1px solid rgba(255,255,255,.58)!important;
+ backdrop-filter:blur(30px) saturate(1.75)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(1.75)!important;
+ box-shadow:0 12px 36px rgba(36,55,94,.055),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+.bar{background:rgba(255,255,255,.018)!important}
+.categories a,.tool,.modal,.output{color:#172640!important}
+.categories a strong,.categories a b,.tool strong,.tool b,
+.bar a,.bar button,.field input,.field textarea,.field select{color:#172640!important}
+.categories a small,.tool small,.hint,.section p,.muted,.subtle,
+.field input::placeholder,.field textarea::placeholder{color:#40516f!important;opacity:1}
+.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important}
+.output{white-space:pre-wrap}
+.modal{box-shadow:0 24px 80px rgba(30,46,82,.12),inset 0 1px 0 rgba(255,255,255,.7)!important}
+.primary,.search button{
+ background:rgba(255,255,255,.10)!important;
+ color:#172640!important;
+ border:1px solid rgba(255,255,255,.72)!important;
+ backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;
+}
+@media(max-width:700px){
+ .bar,.categories a,.tool,.modal,.output,.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{
+  background:rgba(255,255,255,.045)!important;background-color:rgba(255,255,255,.045)!important
+ }
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ .bar,.categories a,.tool,.modal,.search,.privacy,.free,.eyebrow,.quick button,
+ .field input:not([type=checkbox]):not([type=range]),.field textarea,.field select,.output{
+  background:rgba(255,255,255,.12)!important
+ }
+}
