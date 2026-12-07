@@ -1100,3 +1100,17 @@ header.bar > button#installApp.install-app:active{
     inset 0 0 3px rgba(255,255,255,.17),
     0 0 2px rgba(255,255,255,.08)!important;
 }
+
+
+/* WenBox V34 — ultra-thin edge highlight to match reference image 2 */
+header.bar > button#installApp.install-app,
+header.bar > button#installApp.install-app:hover,
+header.bar > button#installApp.install-app:focus,
+header.bar > button#installApp.install-app:focus-visible,
+header.bar > button#installApp.install-app:active{
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:
+    inset 0 0 1px rgba(255,255,255,.10),
+    0 0 1px rgba(255,255,255,.08)!important;
+  background:rgba(255,255,255,.12)!important;
+}
