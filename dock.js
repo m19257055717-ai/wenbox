@@ -80,16 +80,5 @@
   showMore(false);go(b.dataset.morePage,b.dataset.moreAnchor||"");
  }));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")showMore(false)});
- /* Touch fallback for browsers without reliable scroll snapping */
- if(appMode){
-  let startX=0,startY=0;
-  wrap.addEventListener("touchstart",e=>{const t=e.touches[0];startX=t.clientX;startY=t.clientY},{passive:true});
-  wrap.addEventListener("touchend",e=>{
-   const t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;
-   if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){
-    const i=pages.findIndex(p=>p.dataset.page===active),next=Math.max(0,Math.min(pages.length-1,i+(dx<0?1:-1)));
-    go(pages[next].dataset.page);
-   }
-  },{passive:true});
- }
+
 })();
