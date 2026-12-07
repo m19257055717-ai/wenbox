@@ -1,51 +1,86 @@
-/* WenBox V21 — single source of truth for dock navigation */
+/* WenBox V25 — responsive web anchors + native-feeling horizontal PWA pages */
 (() => {
- const init=()=>{
-  const dock=document.getElementById("bottomDock");
-  if(!dock||dock.dataset.v21Ready==="1")return;
-  const links=[...dock.querySelectorAll(".dock-item[data-target]")];
-  const sections=links.map(a=>document.getElementById(a.dataset.target));
-  if(!links.length||sections.some(s=>!s))return;
-  dock.dataset.v21Ready="1";
-  const activate=id=>{
-   links.forEach(a=>{
-    const active=a.dataset.target===id;
-    a.classList.toggle("active",active);
-    if(active)a.setAttribute("aria-current","location");
-    else a.removeAttribute("aria-current");
-   });
-  };
-  let raf=0,manualUntil=0;
-  const sync=()=>{
-   raf=0;
-   if(Date.now()<manualUntil)return;
-   const marker=Math.min(innerHeight*.34,230);
-   let current=sections[0];
-   for(const section of sections){
-    if(section.getBoundingClientRect().top<=marker)current=section;
-    else break;
-   }
-   if(scrollY+innerHeight>=document.documentElement.scrollHeight-6)current=sections[sections.length-1];
-   if(current)activate(current.id);
-  };
-  const schedule=()=>{if(!raf)raf=requestAnimationFrame(sync);};
-  links.forEach(a=>a.addEventListener("click",e=>{
-   const target=document.getElementById(a.dataset.target);
-   if(!target)return;
-   e.preventDefault();activate(target.id);manualUntil=Date.now()+700;
-   target.scrollIntoView({behavior:"smooth",block:"start"});
-   history.replaceState(null,"","#"+target.id);
-   setTimeout(schedule,720);
-  }));
-  addEventListener("scroll",schedule,{passive:true});
-  document.addEventListener("scroll",schedule,{capture:true,passive:true});
-  addEventListener("resize",schedule,{passive:true});
-  addEventListener("pageshow",schedule);
-  if("IntersectionObserver"in window){
-   const observer=new IntersectionObserver(schedule,{root:null,rootMargin:"-12% 0px -68% 0px",threshold:[0,.01,.2,.5,1]});
-   sections.forEach(s=>observer.observe(s));
-  }
-  requestAnimationFrame(()=>{sync();setTimeout(sync,250);});
+ const $=s=>document.querySelector(s);
+ const dock=$("#bottomDock"),wrap=document.querySelector("main.wrap");
+ if(!dock||!wrap)return;
+ const appMode=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ document.body.classList.toggle("app-mode",appMode);
+ const links=[...dock.querySelectorAll("[data-page-target]")];
+ const pages=[...wrap.querySelectorAll(".app-page")];
+ const byId=id=>pages.find(p=>p.dataset.page===id);
+ let active="home",raf=0;
+ const setActive=id=>{
+  active=id;
+  links.forEach(a=>{
+   const yes=a.dataset.pageTarget===id;
+   a.classList.toggle("active",yes);
+   if(yes)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
  };
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+ const go=(id,anchor)=>{
+  const page=byId(id);if(!page)return;
+  setActive(id);
+  if(appMode){
+   page.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});
+   if(anchor){
+    const target=page.querySelector("#"+CSS.escape(anchor));
+    if(target)setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),260);
+   }else page.scrollTo({top:0,behavior:"smooth"});
+  }else{
+   const target=anchor?page.querySelector("#"+CSS.escape(anchor)):page;
+   (target||page).scrollIntoView({behavior:"smooth",block:"start"});
+   if(anchor)history.replaceState(null,"","#"+anchor);
+   else if(id!=="home")history.replaceState(null,"","#"+(page.querySelector("section[id]")?.id||id));
+   else history.replaceState(null,"",location.pathname+location.search);
+  }
+ };
+ links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.pageTarget)}));
+ const sync=()=>{
+  raf=0;
+  if(appMode){
+   const center=wrap.scrollLeft+wrap.clientWidth*.5;
+   let p=pages.reduce((best,item)=>Math.abs(item.offsetLeft+item.offsetWidth*.5-center)<Math.abs(best.offsetLeft+best.offsetWidth*.5-center)?item:best,pages[0]);
+   if(p)setActive(p.dataset.page);
+  }else{
+   const marker=innerHeight*.36;
+   let p=pages[0];
+   pages.forEach(item=>{if(item.getBoundingClientRect().top<=marker)p=item});
+   if(p)setActive(p.dataset.page);
+  }
+ };
+ const schedule=()=>{if(!raf)raf=requestAnimationFrame(sync)};
+ if(appMode){wrap.addEventListener("scroll",schedule,{passive:true});}
+ else{addEventListener("scroll",schedule,{passive:true});}
+ addEventListener("resize",schedule,{passive:true});
+ setActive("home");
+ if(!appMode&&location.hash){
+  const target=document.querySelector(location.hash);
+  if(target)setTimeout(()=>target.scrollIntoView({block:"start"}),150);
+ }
+ /* Liquid-glass overflow menu */
+ const trigger=$("#moreTrigger"),panel=$("#morePanel"),backdrop=$("#moreBackdrop"),close=$("#closeMore");
+ const showMore=on=>{
+  panel?.classList.toggle("show",on);backdrop?.classList.toggle("show",on);
+  trigger?.setAttribute("aria-expanded",String(on));
+  panel?.setAttribute("aria-hidden",String(!on));
+ };
+ trigger?.addEventListener("click",()=>showMore(!panel.classList.contains("show")));
+ close?.addEventListener("click",()=>showMore(false));
+ backdrop?.addEventListener("click",()=>showMore(false));
+ document.querySelectorAll("[data-more-page]").forEach(b=>b.addEventListener("click",()=>{
+  showMore(false);go(b.dataset.morePage,b.dataset.moreAnchor||"");
+ }));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")showMore(false)});
+ /* Touch fallback for browsers without reliable scroll snapping */
+ if(appMode){
+  let startX=0,startY=0;
+  wrap.addEventListener("touchstart",e=>{const t=e.touches[0];startX=t.clientX;startY=t.clientY},{passive:true});
+  wrap.addEventListener("touchend",e=>{
+   const t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;
+   if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){
+    const i=pages.findIndex(p=>p.dataset.page===active),next=Math.max(0,Math.min(pages.length-1,i+(dx<0?1:-1)));
+    go(pages[next].dataset.page);
+   }
+  },{passive:true});
+ }
 })();
