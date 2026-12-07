@@ -765,3 +765,58 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  .bottom-dock .dock-item.active:before{width:34px!important;height:30px!important;top:4px!important}
  .bottom-dock .dock-item.active:after{bottom:3px!important;width:15px!important}
 }
+
+
+/* WenBox V23 — rebuild the dock's surface specular reflection */
+.bottom-dock{
+  position:fixed!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:linear-gradient(180deg,rgba(248,251,255,.15) 0%,rgba(222,234,255,.105) 48%,rgba(190,210,248,.12) 100%)!important;
+  border:1px solid rgba(230,240,255,.30)!important;
+  box-shadow:
+    0 18px 48px rgba(32,48,86,.16),
+    0 3px 10px rgba(42,65,110,.07),
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -1px 0 rgba(116,151,213,.10)!important;
+  -webkit-backdrop-filter:blur(38px) saturate(195%) contrast(106%)!important;
+  backdrop-filter:blur(38px) saturate(195%) contrast(106%)!important;
+}
+.bottom-dock:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  border-radius:inherit!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.075) 13%,transparent 39%),
+    linear-gradient(112deg,rgba(255,255,255,.10) 0%,transparent 28%,rgba(255,255,255,.035) 53%,transparent 78%,rgba(179,207,255,.07) 100%),
+    linear-gradient(0deg,rgba(139,169,222,.07),transparent 30%)!important;
+}
+.bottom-dock:after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  left:8%!important;
+  right:8%!important;
+  top:0!important;
+  height:13px!important;
+  border:0!important;
+  border-radius:50%!important;
+  transform:none!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.48) 0%,rgba(255,255,255,.17) 34%,transparent 76%)!important;
+  filter:blur(3px)!important;
+  box-shadow:none!important;
+}
+.bottom-dock .dock-item{position:relative!important;z-index:1!important}
+@media(max-width:700px){
+ .bottom-dock{
+  -webkit-backdrop-filter:blur(34px) saturate(190%) contrast(105%)!important;
+  backdrop-filter:blur(34px) saturate(190%) contrast(105%)!important;
+ }
+ .bottom-dock:after{left:10%!important;right:10%!important;height:11px!important}
+}
