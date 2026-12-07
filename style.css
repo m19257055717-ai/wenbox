@@ -18,3 +18,6 @@ button:active,.tool:active,.categories a:active{transform:scale(.965);filter:bri
 .drop:focus-within{border-color:#91aaff;background:#f8faff}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:#9aaff0;box-shadow:0 0 0 4px #91aaff20}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Markdown preview typography */
+#mdout h1,#mdout h2,#mdout h3{color:#34476f;line-height:1.3;margin:12px 0 8px}#mdout p{margin:8px 0}#mdout ul{padding-left:22px}#mdout blockquote{margin:10px 0;padding:7px 12px;border-left:3px solid #9aace8;background:#f4f6fc;border-radius:0 10px 10px 0;color:#6c7892}#mdout code{padding:2px 5px;border-radius:6px;background:#eef1f8;color:#5d6f9d;font-family:ui-monospace,monospace}#mdout a{color:#6d86d4;text-decoration:underline;text-underline-offset:2px}
