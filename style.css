@@ -160,142 +160,94 @@ body:after{
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
 
 
-/* Crystal Glass v3 — higher transparency, protected text contrast */
-:root{--glass-ink:#24314b;--glass-muted:#66738e}
-body{color:var(--glass-ink)}
-.bar{
- background:rgba(255,255,255,.18)!important;
- border:1px solid rgba(255,255,255,.76)!important;
- backdrop-filter:blur(52px) saturate(2.05)!important;
- -webkit-backdrop-filter:blur(52px) saturate(2.05)!important;
- box-shadow:0 18px 54px rgba(55,77,128,.10),inset 0 1px 0 rgba(255,255,255,.94)!important
-}
-.categories a,.tool{
- background:rgba(255,255,255,.15)!important;
- border:1px solid rgba(255,255,255,.78)!important;
- backdrop-filter:blur(42px) saturate(1.95)!important;
- -webkit-backdrop-filter:blur(42px) saturate(1.95)!important;
- box-shadow:0 16px 44px rgba(55,77,128,.085),inset 0 1px 0 rgba(255,255,255,.92)!important;
- color:#24314b!important
-}
-.categories a strong,.tool strong,.categories a b,.tool b{color:#263653}
-.categories a small,.tool small,.hint,.section p{color:#586783}
-.search,.privacy,.free,.eyebrow,.quick button{
- background:rgba(255,255,255,.20)!important;
- border:1px solid rgba(255,255,255,.78)!important;
- backdrop-filter:blur(40px) saturate(1.9)!important;
- -webkit-backdrop-filter:blur(40px) saturate(1.9)!important
-}
-.modal{
- background:rgba(248,251,255,.52)!important;
- border:1px solid rgba(255,255,255,.88)!important;
- backdrop-filter:blur(56px) saturate(1.95)!important;
- -webkit-backdrop-filter:blur(56px) saturate(1.95)!important;
- color:#24314b
-}
-.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{
- background:rgba(255,255,255,.62)!important;
- color:#24314b!important;
- border:1px solid rgba(255,255,255,.94)!important;
- backdrop-filter:blur(22px)!important;
- -webkit-backdrop-filter:blur(22px)!important
-}
-.field input::placeholder,.field textarea::placeholder{color:#77839b!important;opacity:1}
-.output{background:rgba(242,246,255,.70)!important;color:#263653!important;border:1px solid rgba(255,255,255,.92)!important}
-.primary,.search button{color:#fff!important}
-.bar a,.bar button{color:#273754}
-@media(max-width:700px){
- .bar{background:rgba(255,255,255,.25)!important}
- .categories a,.tool{background:rgba(255,255,255,.21)!important}
- .modal{background:rgba(248,251,255,.66)!important}
-}
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
- .bar,.categories a,.tool,.modal,.search,.privacy{background:rgba(255,255,255,.94)!important}
-}
-
-/* Crystal Glass v3 — higher transparency, protected text contrast */
-:root{--glass-ink:#24314b;--glass-muted:#66738e}
-body{color:var(--glass-ink)}
-.bar{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.76)!important;backdrop-filter:blur(52px) saturate(2.05)!important;-webkit-backdrop-filter:blur(52px) saturate(2.05)!important;box-shadow:0 18px 54px rgba(55,77,128,.10),inset 0 1px 0 rgba(255,255,255,.94)!important}
-.categories a,.tool{background:rgba(255,255,255,.15)!important;border:1px solid rgba(255,255,255,.78)!important;backdrop-filter:blur(42px) saturate(1.95)!important;-webkit-backdrop-filter:blur(42px) saturate(1.95)!important;box-shadow:0 16px 44px rgba(55,77,128,.085),inset 0 1px 0 rgba(255,255,255,.92)!important;color:#24314b!important}
-.categories a strong,.tool strong,.categories a b,.tool b{color:#263653}
-.categories a small,.tool small,.hint,.section p{color:#586783}
-.search,.privacy,.free,.eyebrow,.quick button{background:rgba(255,255,255,.20)!important;border:1px solid rgba(255,255,255,.78)!important;backdrop-filter:blur(40px) saturate(1.9)!important;-webkit-backdrop-filter:blur(40px) saturate(1.9)!important}
-.modal{background:rgba(248,251,255,.52)!important;border:1px solid rgba(255,255,255,.88)!important;backdrop-filter:blur(56px) saturate(1.95)!important;-webkit-backdrop-filter:blur(56px) saturate(1.95)!important;color:#24314b}
-.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{background:rgba(255,255,255,.62)!important;color:#24314b!important;border:1px solid rgba(255,255,255,.94)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important}
-.field input::placeholder,.field textarea::placeholder{color:#77839b!important;opacity:1}
-.output{background:rgba(242,246,255,.70)!important;color:#263653!important;border:1px solid rgba(255,255,255,.92)!important}
-.primary,.search button{color:#fff!important}
-.bar a,.bar button{color:#273754}
-@media(max-width:700px){.bar{background:rgba(255,255,255,.25)!important}.categories a,.tool{background:rgba(255,255,255,.21)!important}.modal{background:rgba(248,251,255,.66)!important}}
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar,.categories a,.tool,.modal,.search,.privacy{background:rgba(255,255,255,.94)!important}}
 
 
-/* Liquid Crystal Glass v4 — ultra-clear glass surfaces with high-contrast typography */
-:root{--glass-ink:#1e2b45;--glass-muted:#53627d;--glass-line:rgba(255,255,255,.72)}
-body{color:var(--glass-ink)!important}
-.bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button{
- background:rgba(255,255,255,.105)!important;border:1px solid var(--glass-line)!important;
- backdrop-filter:blur(64px) saturate(2.25)!important;-webkit-backdrop-filter:blur(64px) saturate(2.25)!important;
- box-shadow:0 18px 48px rgba(43,65,112,.085),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.22)!important
+/* APPLE-STYLE LIQUID GLASS v6 — transparent material, luminous edges, readable text */
+:root{
+ --glass-ink:#17243d;
+ --glass-muted:#455675;
+ --glass-edge:rgba(255,255,255,.62);
 }
-.bar{background:rgba(255,255,255,.14)!important}
-.categories a,.tool{color:#1e2b45!important}
-.categories a strong,.categories a b,.tool strong,.tool b,.bar a,.bar button{color:#1d2b46!important}
-.categories a small,.tool small,.hint,.section p,.muted,.subtle{color:#53627d!important}
-.categories a:hover,.tool:hover,.quick button:hover{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.96)!important;transform:translateY(-2px)}
-.modal{
- background:rgba(248,251,255,.58)!important;color:#1e2b45!important;border:1px solid rgba(255,255,255,.9)!important;
- backdrop-filter:blur(68px) saturate(2.1)!important;-webkit-backdrop-filter:blur(68px) saturate(2.1)!important;
- box-shadow:0 28px 90px rgba(35,53,94,.18),inset 0 1px 0 rgba(255,255,255,.96)!important
+html{background:#dbe8ff}
+body{
+ color:var(--glass-ink)!important;
+ background:
+  radial-gradient(ellipse 60% 48% at 8% 4%,rgba(84,145,255,.62),transparent 72%),
+  radial-gradient(ellipse 52% 48% at 94% 12%,rgba(177,119,255,.56),transparent 72%),
+  radial-gradient(ellipse 58% 52% at 78% 84%,rgba(76,207,222,.48),transparent 72%),
+  radial-gradient(ellipse 48% 42% at 12% 88%,rgba(134,163,255,.48),transparent 72%),
+  linear-gradient(135deg,#dceaff 0%,#e7e3ff 42%,#dff5fb 100%)!important;
+ background-attachment:fixed!important;
 }
-.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{
- background:rgba(255,255,255,.72)!important;color:#1e2b45!important;border:1px solid rgba(255,255,255,.96)!important;
- box-shadow:inset 0 1px 3px rgba(47,67,110,.06),0 4px 18px rgba(47,67,110,.045)!important
-}
-.field input::placeholder,.field textarea::placeholder{color:#687792!important;opacity:1}
-.output{background:rgba(248,251,255,.78)!important;color:#1e2b45!important;border:1px solid rgba(255,255,255,.96)!important;backdrop-filter:blur(28px)!important;-webkit-backdrop-filter:blur(28px)!important}
-.primary,.search button{color:#fff!important}
-@media(max-width:700px){.bar{background:rgba(255,255,255,.19)!important}.categories a,.tool{background:rgba(255,255,255,.15)!important}.modal{background:rgba(248,251,255,.72)!important}}
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar,.categories a,.tool,.modal,.search,.privacy,.free,.eyebrow,.quick button{background:rgba(255,255,255,.96)!important}}
-
-
-/* True Transparent Glass v5 — near-zero fill, readable typography */
-:root{--glass-text:#172640;--glass-secondary:#40516f}
-body{color:var(--glass-text)!important}
+.glow{filter:blur(55px)!important;opacity:.62!important}
 .bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,
 .modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,
-.field select,.output{
- background:rgba(255,255,255,.025)!important;
- background-color:rgba(255,255,255,.025)!important;
- border:1px solid rgba(255,255,255,.58)!important;
- backdrop-filter:blur(30px) saturate(1.75)!important;
- -webkit-backdrop-filter:blur(30px) saturate(1.75)!important;
- box-shadow:0 12px 36px rgba(36,55,94,.055),inset 0 1px 0 rgba(255,255,255,.72)!important;
+.field select,.output,.drop,.secondary,.modal header button{
+ background:rgba(255,255,255,.018)!important;
+ background-color:rgba(255,255,255,.018)!important;
+ border:1px solid var(--glass-edge)!important;
+ backdrop-filter:blur(34px) saturate(185%)!important;
+ -webkit-backdrop-filter:blur(34px) saturate(185%)!important;
+ box-shadow:0 10px 36px rgba(29,48,88,.075),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(255,255,255,.12)!important;
 }
-.bar{background:rgba(255,255,255,.018)!important}
-.categories a,.tool,.modal,.output{color:#172640!important}
-.categories a strong,.categories a b,.tool strong,.tool b,
-.bar a,.bar button,.field input,.field textarea,.field select{color:#172640!important}
+.bar{background:rgba(255,255,255,.012)!important}
+.categories a,.tool,.modal,.output,.drop,.secondary,.modal header button{
+ color:var(--glass-ink)!important;
+}
+.categories a strong,.tool strong,.categories a b,.tool b,
+.bar a,.bar button,.field input,.field textarea,.field select,
+.modal h2,.modal header button{color:var(--glass-ink)!important}
 .categories a small,.tool small,.hint,.section p,.muted,.subtle,
-.field input::placeholder,.field textarea::placeholder{color:#40516f!important;opacity:1}
-.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important}
-.output{white-space:pre-wrap}
-.modal{box-shadow:0 24px 80px rgba(30,46,82,.12),inset 0 1px 0 rgba(255,255,255,.7)!important}
+.heading>span,.field label,.field input::placeholder,.field textarea::placeholder{
+ color:var(--glass-muted)!important;opacity:1!important
+}
+/* Icon tiles must also be glass, not opaque white chips */
+.categories b,.tool b{
+ background:rgba(255,255,255,.035)!important;
+ border:1px solid rgba(255,255,255,.58)!important;
+ backdrop-filter:blur(26px) saturate(175%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(175%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 5px 18px rgba(36,55,94,.055)!important;
+}
+/* Inputs remain transparent but use dark text and a visible focus ring */
+.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{
+ color:#17243d!important;caret-color:#17243d!important;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+ border-color:rgba(255,255,255,.96)!important;
+ box-shadow:0 0 0 3px rgba(106,145,255,.20),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+.output{color:#17243d!important;white-space:pre-wrap}
 .primary,.search button{
  background:rgba(255,255,255,.10)!important;
- color:#172640!important;
- border:1px solid rgba(255,255,255,.72)!important;
- backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;
+ color:#17243d!important;border:1px solid rgba(255,255,255,.78)!important;
+ backdrop-filter:blur(28px) saturate(180%)!important;
+ -webkit-backdrop-filter:blur(28px) saturate(180%)!important;
+ box-shadow:0 8px 26px rgba(34,54,98,.09),inset 0 1px 0 rgba(255,255,255,.82)!important;
 }
+.veil{background:rgba(48,66,105,.10)!important;backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important}
+.modal{background:rgba(255,255,255,.035)!important;box-shadow:0 25px 90px rgba(30,46,82,.14),inset 0 1px 0 rgba(255,255,255,.82)!important}
+.modal header button{background:rgba(255,255,255,.08)!important}
+.categories a:hover,.tool:hover,.quick button:hover,.secondary:hover{
+ background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.92)!important;
+}
+.search input{background:transparent!important;color:#17243d!important}
+.search input::placeholder{color:#455675!important;opacity:1}
+.privacy strong{color:#263b60!important}
+footer{border-color:rgba(255,255,255,.38)!important;color:#455675!important}
 @media(max-width:700px){
- .bar,.categories a,.tool,.modal,.output,.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select{
-  background:rgba(255,255,255,.045)!important;background-color:rgba(255,255,255,.045)!important
+ body{background-attachment:scroll!important}
+ .bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,
+ .modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,
+ .field select,.output,.drop,.secondary,.modal header button{
+  background:rgba(255,255,255,.035)!important;
+  background-color:rgba(255,255,255,.035)!important;
  }
 }
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
- .bar,.categories a,.tool,.modal,.search,.privacy,.free,.eyebrow,.quick button,
- .field input:not([type=checkbox]):not([type=range]),.field textarea,.field select,.output{
-  background:rgba(255,255,255,.12)!important
+ .bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,
+ .modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,
+ .field select,.output,.drop,.secondary,.modal header button{
+  background:rgba(255,255,255,.16)!important;
  }
 }
