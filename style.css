@@ -900,3 +900,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){
  .more-panel,.more-backdrop{transition:none!important}
 }
+
+.zone-intro{padding:12px 0 2px;margin:0 0 4px}
+.zone-intro h2{margin:0;color:#1b3155;font-size:24px;letter-spacing:-.7px}
+.zone-intro p{margin:5px 0 0;color:#5b6f91;font-size:11px}
+@media(display-mode:standalone){.zone-intro{padding-top:5px}.zone-intro h2{font-size:23px}}
