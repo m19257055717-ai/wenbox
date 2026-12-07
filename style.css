@@ -1,4 +1,4 @@
-/* WenBox — rebuilt Liquid Glass design system v8 */
+/* WenBox — rebuilt Liquid Glass design system v9 */
 :root{
  --ink:#14213b;--muted:#526481;--blue:#789cff;--purple:#a88bff;
  --glass:rgba(255,255,255,.105);--glass-strong:rgba(255,255,255,.15);
@@ -156,3 +156,35 @@ button:active,.tool:active,.categories a:active{transform:scale(.975)}
 @media(max-width:380px){.tools{grid-template-columns:1fr 1fr}.brand{font-size:17px}.logo{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar,.categories a,.tool,.search,.privacy,.free,.eyebrow,.quick button,.hero-email,.modal,.field input:not([type=checkbox]):not([type=range]),.field textarea,.field select,.output,.drop,.secondary,.header-contact{background:rgba(255,255,255,.58)}}
+
+
+/* WenBox v9 — animated flowing aurora background */
+body{
+ background-size:220% 220%;
+ animation:wenbox-aurora-flow 26s ease-in-out infinite;
+}
+body:before{
+ animation:wenbox-orb-left 32s ease-in-out infinite alternate;
+ will-change:transform;
+}
+body:after{
+ animation:wenbox-orb-right 38s ease-in-out infinite alternate;
+ will-change:transform;
+}
+@keyframes wenbox-aurora-flow{
+ 0%,100%{background-position:0% 20%}
+ 50%{background-position:100% 80%}
+}
+@keyframes wenbox-orb-left{
+ 0%{transform:translate3d(0,0,0) scale(.92)}
+ 50%{transform:translate3d(24vw,10vh,0) scale(1.12)}
+ 100%{transform:translate3d(8vw,28vh,0) scale(1.02)}
+}
+@keyframes wenbox-orb-right{
+ 0%{transform:translate3d(0,0,0) scale(1)}
+ 50%{transform:translate3d(-20vw,16vh,0) scale(1.16)}
+ 100%{transform:translate3d(-8vw,-12vh,0) scale(.94)}
+}
+@media(prefers-reduced-motion:reduce){
+ body,body:before,body:after{animation:none!important}
+}
