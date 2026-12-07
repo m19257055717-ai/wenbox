@@ -191,7 +191,7 @@ body:after{
 /* WenBox v10 — bold, visible aurora curtains */
 body{
  background-size:300% 300%!important;
- animation:wenbox-aurora-sweep 18s ease-in-out infinite alternate!important;
+ animation:wenbox-aurora-sweep 9s ease-in-out infinite alternate!important;
 }
 body:before,body:after{
  position:fixed!important;
@@ -212,7 +212,7 @@ body:before{
   radial-gradient(ellipse 58% 30% at 25% 42%,rgba(33,132,255,.82),transparent 72%),
   radial-gradient(ellipse 48% 24% at 52% 52%,rgba(70,231,235,.62),transparent 74%),
   radial-gradient(ellipse 42% 28% at 75% 48%,rgba(139,92,246,.70),transparent 74%)!important;
- animation:wenbox-aurora-curtain-a 17s ease-in-out infinite alternate!important;
+ animation:wenbox-aurora-curtain-a 8s ease-in-out infinite alternate!important;
 }
 body:after{
  right:-48vw!important;
@@ -221,7 +221,7 @@ body:after{
   radial-gradient(ellipse 56% 28% at 72% 45%,rgba(151,88,255,.78),transparent 72%),
   radial-gradient(ellipse 52% 22% at 42% 54%,rgba(28,203,220,.62),transparent 74%),
   radial-gradient(ellipse 44% 25% at 22% 46%,rgba(62,119,255,.66),transparent 74%)!important;
- animation:wenbox-aurora-curtain-b 21s ease-in-out infinite alternate!important;
+ animation:wenbox-aurora-curtain-b 10s ease-in-out infinite alternate!important;
 }
 @keyframes wenbox-aurora-sweep{
  0%{background-position:0% 30%}
