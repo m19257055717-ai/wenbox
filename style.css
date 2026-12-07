@@ -185,6 +185,62 @@ body:after{
  50%{transform:translate3d(-20vw,16vh,0) scale(1.16)}
  100%{transform:translate3d(-8vw,-12vh,0) scale(.94)}
 }
+@media(prefers-reduced-motion:reduce){body,body:before,body:after{animation:none!important;transition:none!important}}
+
+
+/* WenBox v10 — bold, visible aurora curtains */
+body{
+ background-size:300% 300%!important;
+ animation:wenbox-aurora-sweep 18s ease-in-out infinite alternate!important;
+}
+body:before,body:after{
+ position:fixed!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+ width:145vw!important;
+ height:105vh!important;
+ top:-8vh!important;
+ border-radius:48%!important;
+ filter:blur(58px) saturate(190%)!important;
+ opacity:.92!important;
+ will-change:transform,background-position;
+}
+body:before{
+ left:-48vw!important;
+ right:auto!important;
+ background:
+  radial-gradient(ellipse 58% 30% at 25% 42%,rgba(33,132,255,.82),transparent 72%),
+  radial-gradient(ellipse 48% 24% at 52% 52%,rgba(70,231,235,.62),transparent 74%),
+  radial-gradient(ellipse 42% 28% at 75% 48%,rgba(139,92,246,.70),transparent 74%)!important;
+ animation:wenbox-aurora-curtain-a 17s ease-in-out infinite alternate!important;
+}
+body:after{
+ right:-48vw!important;
+ left:auto!important;
+ background:
+  radial-gradient(ellipse 56% 28% at 72% 45%,rgba(151,88,255,.78),transparent 72%),
+  radial-gradient(ellipse 52% 22% at 42% 54%,rgba(28,203,220,.62),transparent 74%),
+  radial-gradient(ellipse 44% 25% at 22% 46%,rgba(62,119,255,.66),transparent 74%)!important;
+ animation:wenbox-aurora-curtain-b 21s ease-in-out infinite alternate!important;
+}
+@keyframes wenbox-aurora-sweep{
+ 0%{background-position:0% 30%}
+ 50%{background-position:70% 60%}
+ 100%{background-position:100% 20%}
+}
+@keyframes wenbox-aurora-curtain-a{
+ 0%{transform:translate3d(-7vw,-5vh,0) rotate(-13deg) scale(.92)}
+ 50%{transform:translate3d(13vw,9vh,0) rotate(8deg) scale(1.13)}
+ 100%{transform:translate3d(25vw,-2vh,0) rotate(-5deg) scale(1.04)}
+}
+@keyframes wenbox-aurora-curtain-b{
+ 0%{transform:translate3d(9vw,5vh,0) rotate(12deg) scale(1.02)}
+ 50%{transform:translate3d(-16vw,-8vh,0) rotate(-9deg) scale(1.18)}
+ 100%{transform:translate3d(-28vw,4vh,0) rotate(6deg) scale(.96)}
+}
+@media(max-width:700px){
+ body:before,body:after{width:190vw!important;height:90vh!important;filter:blur(48px) saturate(185%)!important;opacity:.88!important}
+}
 @media(prefers-reduced-motion:reduce){
- body,body:before,/* Removed legacy rule that disabled the animated aurora orb. */
+ body,body:before,body:after{animation:none!important;transition:none!important}
 }
