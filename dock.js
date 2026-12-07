@@ -51,8 +51,9 @@
    if(p)setActive(p.dataset.page);
   }else{
    const marker=innerHeight*.36;
+   const anchors=[...wrap.querySelectorAll("#home,section[id]")];
    let p=pages[0];
-   pages.forEach(item=>{if(item.getBoundingClientRect().top<=marker)p=item});
+   anchors.forEach(item=>{if(item.getBoundingClientRect().top<=marker){const owner=item.closest(".app-page");if(owner)p=owner}});
    if(p)setActive(p.dataset.page);
   }
  };
