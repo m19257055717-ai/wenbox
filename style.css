@@ -1143,3 +1143,21 @@ header.bar > button#installApp.install-app:active{
 .more-panel header button:active{
   transform:scale(.985);
 }
+
+
+/* WenBox V40 — remove the oversized blue focus rectangle from the search field */
+.search input,
+.search input:focus,
+.search input:focus-visible{
+  outline:none!important;
+  outline-offset:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+.search:focus-within{
+  outline:none!important;
+  box-shadow:var(--shadow)!important;
+}
