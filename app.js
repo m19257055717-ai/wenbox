@@ -21,3 +21,5 @@ document.addEventListener("click",e=>{
   target.appendChild(ripple);
   ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
 });
+
+document.addEventListener("click",e=>{if(e.target.closest("#copyContact"))copy("novalight01@outlook.com")});
