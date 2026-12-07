@@ -1,5 +1,6 @@
 package com.wenbox.app
 
+import android.app.Activity
 import android.app.DownloadManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -14,19 +15,14 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
-    private val filePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        val callback = fileCallback
-        fileCallback = null
-        callback?.onReceiveValue(
-            WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
-        )
+    companion object {
+        private const val FILE_CHOOSER_REQUEST = 7101
+        private const val HOME_URL = "https://wenbox.devs.surf/?source=android-apk"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,18 +54,18 @@ class MainActivity : AppCompatActivity() {
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
-                webView: WebView,
-                filePathCallback: ValueCallback<Array<Uri>>,
-                fileChooserParams: FileChooserParams
+                view: WebView,
+                callback: ValueCallback<Array<Uri>>,
+                params: FileChooserParams
             ): Boolean {
-                this@MainActivity.fileCallback?.onReceiveValue(null)
-                this@MainActivity.fileCallback = filePathCallback
+                fileCallback?.onReceiveValue(null)
+                fileCallback = callback
                 return try {
-                    filePicker.launch(fileChooserParams.createIntent())
+                    startActivityForResult(params.createIntent(), FILE_CHOOSER_REQUEST)
                     true
                 } catch (_: ActivityNotFoundException) {
-                    this@MainActivity.fileCallback = null
-                    filePathCallback.onReceiveValue(null)
+                    fileCallback = null
+                    callback.onReceiveValue(null)
                     Toast.makeText(this@MainActivity, "未找到可用的文件选择器", Toast.LENGTH_SHORT).show()
                     true
                 }
@@ -97,18 +93,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        if (savedInstanceState == null) {
-            webView.loadUrl("https://wenbox.devs.surf/?source=android-apk")
-        } else {
-            webView.restoreState(savedInstanceState)
-        }
+        if (savedInstanceState == null) webView.loadUrl(HOME_URL)
+        else webView.restoreState(savedInstanceState)
     }
 
     private fun handleExternalUrl(uri: Uri): Boolean {
         val scheme = uri.scheme?.lowercase() ?: return true
         if (scheme == "https" || scheme == "http") {
-            val host = uri.host?.lowercase().orEmpty()
-            if (host == "wenbox.devs.surf") return false
+            if (uri.host?.equals("wenbox.devs.surf", ignoreCase = true) == true) return false
             return try {
                 startActivity(Intent(Intent.ACTION_VIEW, uri))
                 true
@@ -122,6 +114,19 @@ class MainActivity : AppCompatActivity() {
         } catch (_: Exception) {
             Toast.makeText(this, "设备上没有可打开此链接的应用", Toast.LENGTH_SHORT).show()
             true
+        }
+    }
+
+    @Deprecated("Deprecated in Android API")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == FILE_CHOOSER_REQUEST) {
+            val callback = fileCallback
+            fileCallback = null
+            callback?.onReceiveValue(
+                if (resultCode == RESULT_OK) WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+                else null
+            )
         }
     }
 
